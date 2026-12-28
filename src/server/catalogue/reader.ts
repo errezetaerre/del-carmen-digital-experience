@@ -23,6 +23,25 @@ export interface CatalogueRepository {
     getHomeCuration(): HomeCuration;
 }
 
+// Version only these public WebPs on the detached view. The raw catalogue
+// and its file/PostgreSQL parity check must keep their canonical paths.
+function displayArtwork(work: Artwork): Artwork {
+    if (work.id !== "epifania_nupcial") return work;
+    const { primary, heroLandscape, heroPortrait } = work.images;
+    if (primary.src === "/artworks/epifania_nupcial.webp") {
+        primary.src += "?v=c238ab636501";
+        primary.width = 1254;
+        primary.height = 1254;
+    }
+    if (heroLandscape?.src === "/images/hero/epifania_nupcial_hero_landscape.webp") {
+        heroLandscape.src += "?v=15ee1d2bc556";
+    }
+    if (heroPortrait?.src === "/images/hero/epifania_nupcial_hero_portrait.webp") {
+        heroPortrait.src += "?v=a0fd6b2f32e6";
+    }
+    return work;
+}
+
 export function createCatalogueRepository(source: CatalogueSnapshot): CatalogueRepository {
     assertCatalogueSnapshot(source);
     const snapshot = structuredClone(source);
@@ -41,7 +60,7 @@ export function createCatalogueRepository(source: CatalogueSnapshot): CatalogueR
         // in selectArtworkArchive; Series navigation is not switched here.
         getArtworks: (locale = "en") => snapshot.artworks.map(item => artwork(item.id, locale)!),
         getArtworkViews: (locales: readonly string[]) => snapshot.artworks.map(record => ({
-            ...artwork(record.id)!,
+            ...displayArtwork(artwork(record.id)!),
             cataloguePresentation: { kind: "artwork" as const,
                 cover: record.id === snapshot.homeCuration.hero.artworkId,
                 featured: record.id === snapshot.homeCuration.featuredWork.artworkId,

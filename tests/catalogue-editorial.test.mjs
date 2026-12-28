@@ -17,11 +17,24 @@ const repository = createCatalogueRepository(source);
 const locales = ["en", "es"];
 function domain(record) { const facts = { ...record }; delete facts.catalogueEditorial; delete facts.cataloguePresentation; return facts; }
 
+// The display revision is independent of the catalogue and its translations.
+function expectedDisplay(original) {
+    if (original.id !== "epifania_nupcial") return original;
+    const record = structuredClone(original);
+    const { primary, heroLandscape, heroPortrait } = record.images;
+    primary.src += "?v=c238ab636501";
+    primary.width = 1254;
+    primary.height = 1254;
+    heroLandscape.src += "?v=15ee1d2bc556";
+    heroPortrait.src += "?v=a0fd6b2f32e6";
+    return record;
+}
+
 test("editorial read DTOs preserve every approved EN/ES value, original title, date, state and media fact", () => {
     const works = repository.getArtworkViews(locales), series = repository.getSeriesViews(locales);
     for (const locale of locales) {
         for (const record of works) {
-            const original = source.artworks.find(work => work.id === record.id);
+            const original = expectedDisplay(source.artworks.find(work => work.id === record.id));
             const translated = localizeArtwork(record, locale);
             assert.deepEqual(domain(translated), localizeArtwork(original, locale));
             assert.deepEqual(getArtworkMetadata(record, locale), getArtworkMetadata(original, locale));
@@ -128,12 +141,12 @@ test("detail, Series/Collections and Home book projections retain supplied edito
     const detail = createArtworkDetailCatalogue(works, series);
     const grouped = createArtworkSeriesCatalogue(works, series);
     const home = createHomeCatalogue(works, series, repository.getHomeCuration());
-    const original = createHomeCatalogue(source.artworks, source.series, source.homeCuration);
+    const original = createHomeCatalogue(source.artworks.map(expectedDisplay), source.series, source.homeCuration);
     for (const locale of locales) {
-        for (const work of detail.artworks) assert.deepEqual(domain(localizeArtwork(work, locale)), repository.getArtworkById(work.id, locale));
+        for (const work of detail.artworks) assert.deepEqual(domain(localizeArtwork(work, locale)), expectedDisplay(repository.getArtworkById(work.id, locale)));
         for (const entry of grouped.getCollections()) {
             assert.deepEqual(domain(localizeArtworkSeries(entry.series, locale)), repository.getSeriesById(entry.series.id, locale));
-            for (const work of entry.artworks) assert.deepEqual(domain(localizeArtwork(work, locale)), repository.getArtworkById(work.id, locale));
+            for (const work of entry.artworks) assert.deepEqual(domain(localizeArtwork(work, locale)), expectedDisplay(repository.getArtworkById(work.id, locale)));
         }
         const book = getHomeBookContent(locale, home), expected = getHomeBookContent(locale, original);
         assert.deepEqual(domain(book.hero), expected.hero); assert.deepEqual(domain(book.featured), expected.featured);

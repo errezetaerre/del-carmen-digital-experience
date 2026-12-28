@@ -156,7 +156,7 @@ export default function TheWork() {
                             "
                         >
                             <Image
-                                src="/images/hero/epifania_nupcial_hero_portrait.webp"
+                                src="/images/hero/epifania_nupcial_hero_portrait.webp?v=a0fd6b2f32e6"
                                 alt={t("work.imageAlt")}
                                 fill
                                 sizes="
