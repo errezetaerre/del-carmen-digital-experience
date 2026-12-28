@@ -4,6 +4,15 @@ import { newsletterActionHeaders } from "./src/config/newsletterHttp";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    localPatterns: [
+      // Keep the default for unversioned files. Only these three public photos use a query.
+      { pathname: "**", search: "" },
+      { pathname: "/artworks/epifania_nupcial.webp", search: "?v=c238ab636501" },
+      { pathname: "/images/hero/epifania_nupcial_hero_landscape.webp", search: "?v=15ee1d2bc556" },
+      { pathname: "/images/hero/epifania_nupcial_hero_portrait.webp", search: "?v=a0fd6b2f32e6" },
+    ],
+  },
   async headers() {
     return [
       {
