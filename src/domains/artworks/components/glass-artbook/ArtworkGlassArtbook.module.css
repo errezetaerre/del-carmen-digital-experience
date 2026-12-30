@@ -113,7 +113,8 @@
 @media (pointer:coarse) and (orientation:portrait) {
     .standardViewport { height: 100dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 }
-@media (pointer:coarse) and (orientation:portrait) and (max-width:767px) {
+/* Keep the back link below the fixed header on narrow windows, including a mouse or trackpad. */
+@media (orientation:portrait) and (max-width:767px) {
     .standardViewport .standardToolbar { position: relative; padding-top: max(5rem, env(safe-area-inset-top)); }
     .standardViewport .standardToolbarRow { min-height: 44px; padding-top: .75rem; padding-bottom: .5rem; }
     .standardScene > div { padding-top: 0; }

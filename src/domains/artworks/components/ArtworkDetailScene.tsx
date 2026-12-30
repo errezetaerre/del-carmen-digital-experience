@@ -1,3 +1,4 @@
+import { GalleryOffer } from "@/shared/ui/artwork/GalleryOffer";
 import Link from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { artworkTextLocale, formatArtworkCategory, formatArtworkAuthorship, formatArtworkTechnique, localizeArtwork } from "@/i18n/artworkCopy";
@@ -233,6 +234,8 @@ export default function ArtworkDetailScene({
                                 {availabilityLabel}
                             </dd>
                         </dl>
+
+                        <GalleryOffer artwork={artwork} />
 
                         {artwork.description && (
                             <p

@@ -19,8 +19,9 @@ function domain(record) { const facts = { ...record }; delete facts.catalogueEdi
 
 // The display revision is independent of the catalogue and its translations.
 function expectedDisplay(original) {
-    if (original.id !== "epifania_nupcial") return original;
     const record = structuredClone(original);
+    if (record.creationStatus !== "completed" || record.availability !== "available") delete record.price;
+    if (record.id !== "epifania_nupcial") return record;
     const { primary, heroLandscape, heroPortrait } = record.images;
     primary.src += "?v=c238ab636501";
     primary.width = 1254;

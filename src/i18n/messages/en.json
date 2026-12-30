@@ -15,6 +15,9 @@
     "error": "This collection could not finish loading."
   },
   "Navigation": {
+    "bag": "Cart",
+    "comingSoon": "Coming soon",
+    "cartComingSoon": "Cart · Online purchases coming soon",
     "artworks": "Artworks",
     "collections": "Collections",
     "about": "About",
@@ -37,6 +40,7 @@
     "rights": "All rights reserved."
   },
   "Artwork": {
+    "inquire": "Inquire about this work",
     "backToGallery": "Back to gallery",
     "standardView": "Standard View",
     "original": "Original Artwork",
@@ -550,6 +554,7 @@
     "scroll": "Scroll to explore ↓"
   },
   "Contact": {
+    "inquiry": "Hello, I’m interested in “{title}”. Could you send me more information about this work? Thank you.",
     "metadataTitle": "Contact",
     "metadataDescription": "Contact Del Carmen about artworks, exhibitions, collaborations and other enquiries.",
     "nameRequired": "Please enter your name.",

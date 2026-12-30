@@ -2,6 +2,7 @@
 // Deliberately local to the experimental artwork-detail view.
 import { createGlassMaterial, paintGlassMaterial } from './glassMaterial.mjs';
 import { hasBlockingArtworkDialog } from '@/shared/ui/artwork/hasBlockingArtworkDialog';
+import { createBookCommerce } from './bookCommerce';
 import { GLASS_BOOK_QUERY } from '../../presentation/artworkBookViewport';
 export { GLASS_BOOK_QUERY };
 import { bindGlassTouchNavigation } from './glassTouchNavigation';
@@ -291,7 +292,7 @@ export function createGlassArtbook(root,options){
    if(index+dir<0||index+dir>=works.length){showEdge(dir,pixels);lockWheel();return;}
    if(!ensureTurnReady(dir))return;
    if(reducedMotion.matches){lockWheel();navigate(dir);return;}
-   prepareInteraction();configure(dir);turn.style.display='block';turn.style.visibility='visible';
+   prepareInteraction();configure(dir);
    angle=0;velocity=0;goal=0;settling=false;animating=true;wheelActive=true;
    drag={id:-1,startX:0,startAngle:0,lastT:performance.now(),v:0,dir};
   }
@@ -317,11 +318,13 @@ function info(w,id){
  if(options.renderInformation)return `<div tabindex="0" class="info">${options.renderInformation(w,id)}</div>`;
  const presentation=options.getPresentation?.(w);
  const authorship=escapeHtml(formatArtworkAuthorship(w,locale));
- return `<div tabindex="0" class="info max-w-xl -translate-y-1 md:-translate-y-2 lg:max-w-md lg:translate-y-0"><small class="font-sans text-[10px] font-medium uppercase tracking-[0.34em] text-brand-gold">${escapeHtml(presentation?.yearLabel??String(getArtworkYear(w.date)))} · ${authorship}</small><h2 class="mt-5 font-display text-4xl font-light leading-[0.98] tracking-[0.01em] text-white md:text-5xl xl:text-6xl">${escapeHtml(w.title)}</h2>${presentation?.previewLabel?`<p class="mt-3 font-sans text-xs text-white/50">${escapeHtml(presentation.previewLabel)}</p>`:''}${w.quote?`<p lang="${artworkTextLocale(w,locale)}" class="ga-quote mt-6 font-display text-lg font-light italic leading-relaxed text-white/65 md:text-xl">“${escapeHtml(w.quote)}”</p>`:''}<div class="rule" aria-hidden="true">${glintMarkup(id+'-glint')}</div><dl class="ga-metadata mt-8 grid grid-cols-[110px_1fr] gap-x-6 gap-y-4 font-sans text-sm"><dt class="text-white/35">${escapeHtml(copy.medium)}</dt><dd class="text-white/75">${escapeHtml(formatArtworkTechnique(w,locale))}</dd><dt class="text-white/35">${escapeHtml(copy.dimensions)}</dt><dd class="text-white/75">${w.dimensions.width} × ${w.dimensions.height} ${escapeHtml(w.dimensions.unit)}</dd><dt class="text-white/35">${escapeHtml(copy.status)}</dt><dd class="text-white/75">${escapeHtml(presentation?.statusLabel??formatLabel(w.availability))}</dd></dl>${w.description?`<p lang="${artworkTextLocale(w,locale)}" class="ga-description mt-10 font-sans text-sm font-light leading-[1.9] text-white/55 md:text-[15px]">${escapeHtml(w.description)}</p>`:''}${w.categories.length?`<div class="ga-categories mt-10 gap-x-5 gap-y-3">${w.categories.map(category=>`<span class="font-sans text-[9px] uppercase tracking-[0.24em] text-white/35">${escapeHtml(formatArtworkCategory(category,locale))}</span>`).join('')}</div>`:''}</div>`;
+ return `<div tabindex="0" class="info max-w-xl -translate-y-1 md:-translate-y-2 lg:max-w-md lg:translate-y-0"><small class="font-sans text-[10px] font-medium uppercase tracking-[0.34em] text-brand-gold">${escapeHtml(presentation?.yearLabel??String(getArtworkYear(w.date)))} · ${authorship}</small><h2 class="mt-5 font-display text-4xl font-light leading-[0.98] tracking-[0.01em] text-white md:text-5xl xl:text-6xl">${escapeHtml(w.title)}</h2>${presentation?.previewLabel?`<p class="mt-3 font-sans text-xs text-white/50">${escapeHtml(presentation.previewLabel)}</p>`:''}${w.quote?`<p lang="${artworkTextLocale(w,locale)}" class="ga-quote mt-6 font-display text-lg font-light italic leading-relaxed text-white/65 md:text-xl">“${escapeHtml(w.quote)}”</p>`:''}<div class="rule" aria-hidden="true">${glintMarkup(id+'-glint')}</div><dl class="ga-metadata mt-8 grid grid-cols-[110px_1fr] gap-x-6 gap-y-4 font-sans text-sm"><dt class="text-white/35">${escapeHtml(copy.medium)}</dt><dd class="text-white/75">${escapeHtml(formatArtworkTechnique(w,locale))}</dd><dt class="text-white/35">${escapeHtml(copy.dimensions)}</dt><dd class="text-white/75">${w.dimensions.width} × ${w.dimensions.height} ${escapeHtml(w.dimensions.unit)}</dd><dt class="text-white/35">${escapeHtml(copy.status)}</dt><dd class="text-white/75">${escapeHtml(presentation?.statusLabel??formatLabel(w.availability))}</dd></dl><div data-book-commerce></div>${w.description?`<p lang="${artworkTextLocale(w,locale)}" class="ga-description mt-10 font-sans text-sm font-light leading-[1.9] text-white/55 md:text-[15px]">${escapeHtml(w.description)}</p>`:''}${w.categories.length?`<div class="ga-categories mt-10 gap-x-5 gap-y-3">${w.categories.map(category=>`<span class="font-sans text-[9px] uppercase tracking-[0.24em] text-white/35">${escapeHtml(formatArtworkCategory(category,locale))}</span>`).join('')}</div>`:''}</div>`;
 }
 // DOM labels and shader uniforms share these descriptors. Never infer the
 // artwork again from the current index while a different spread is exposed.
 const faceStates=new Map();
+const placeCommerce=createBookCommerce(works,options.onCommerceSlots,nativeDocument);
+turn.inert=true;
 let transition=null;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const glassProfile=Object.freeze({outerRadius:14,innerRadius:2});
@@ -508,6 +511,7 @@ function configure(dir){
  const target=index+dir;
  if(target<0||target>=works.length)throw Error('Invalid artwork transition');
  transition=Object.freeze({from:index,to:target,direction:dir});
+ const readingOffset=dir===1?baseRight.querySelector('.info')?.scrollTop:0;
  if(dir===1){
   assignFace(baseLeft,'art',index,-1);assignFace(baseRight,'info',target,1);
   assignFace(front,'info',index,1);assignFace(back,'art',target,-1);
@@ -517,7 +521,14 @@ function configure(dir){
   assignFace(front,'art',index,-1);assignFace(back,'info',target,1);
 
  }
+ placeCommerce(target,faceStates.get(baseRight),faceStates.get(dir===1?front:back));
  turn.dataset.direction=String(dir);
+ turn.style.display='block';turn.style.visibility='visible';
+ if(dir===1){
+  // Match the visible reading position once the turning page has a size.
+  if(readingOffset)syncLayout();
+  front.querySelector('.info').scrollTop=readingOffset||0;
+ }
  return target;
 }
 function assignHighlight(slot,artworkIndex){
@@ -620,6 +631,7 @@ function idle(){
  assignFace(baseLeft,'art',index,-1);assignFace(baseRight,'info',index,1);
  // Prewarm both hidden surfaces without recreating them on the first grab.
  assignFace(front,'info',index,1);assignFace(back,'art',Math.min(index+1,works.length-1),-1);
+ placeCommerce(index,faceStates.get(baseRight));
  render();
 }
 // Button/key bursts retain one bounded destination, never an image-load queue.
@@ -643,7 +655,7 @@ function continueRequestedNavigation(){
 function navigate(dir){
  if(inputBlocked()||drag||animating||index+dir<0||index+dir>=works.length)return;
  if(!ensureTurnReady(dir))return;
- prepareInteraction();configure(dir);turn.style.display='block';turn.style.visibility='visible';
+ prepareInteraction();configure(dir);
  angle=0;velocity=0;goal=180;animating=true;settling=true;render();
  if(reducedMotion.matches||!wideLayout.matches){angle=180;finish();}
 }
@@ -652,7 +664,11 @@ function finish(){
  // A cancelled turn commits its source; a completed turn commits its target.
  if(!transition)return;
  index=goal===180?transition.to:transition.from;
+ const restoreReading=transition.direction===1&&index===transition.from;
+ const readingOffset=restoreReading?front.querySelector('.info')?.scrollTop:0;
  assignFace(baseLeft,'art',index,-1);assignFace(baseRight,'info',index,1);
+ placeCommerce(index,faceStates.get(baseRight));
+ if(restoreReading)baseRight.querySelector('.info').scrollTop=readingOffset||0;
  paintMaterialFrame();
  turn.style.display='none';turn.style.visibility='hidden';
  animating=false;settling=false;direction=1;angle=0;goal=0;velocity=0;transition=null;
@@ -691,7 +707,6 @@ function down(e,requestedDirection){
  clearRequestedNavigation();
  prepareInteraction();
  const rect=stage.getBoundingClientRect();
- const relative=(e.clientX-rect.left)/rect.width;
  if(animating){
    // Grab the moving leaf without resetting its angle or its contents.
    // This also works while it is returning to its starting side.
@@ -700,7 +715,7 @@ function down(e,requestedDirection){
  }else{
    const dir=requestedDirection??(e.clientX>=rect.left+baseLeft.clientWidth+(baseRight.offsetLeft-baseLeft.clientWidth)*.5?1:-1);
    if(index+dir<0||index+dir>=works.length)return;
-   prepareInteraction();configure(dir);turn.style.display='block';turn.style.visibility='visible';
+   prepareInteraction();configure(dir);
    angle=0;velocity=0;goal=0;settling=false;animating=true;
    drag={id:e.pointerId,startX:e.clientX,startAngle:0,lastT:performance.now(),v:0,dir};
  }

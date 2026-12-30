@@ -239,7 +239,7 @@ export default function MobileMenu({
         fixed
         inset-0
         z-[60]
-        overflow-hidden
+        overflow-y-auto
         bg-[#080808]
         text-white/80
       "
@@ -257,7 +257,7 @@ export default function MobileMenu({
 
       <div className="relative z-10 flex min-h-full flex-1 flex-col">
         {/* Header */}
-        <div className="flex h-[72px] shrink-0 items-center justify-between px-6">
+        <div className="flex h-[72px] shrink-0 items-center justify-between px-6 [@media(max-height:380px)]:h-14">
           <Link
             href="/"
             onClick={onClose}
@@ -332,16 +332,12 @@ export default function MobileMenu({
           <ul
             className="
               w-full
-              space-y-7
-
-              [@media(orientation:landscape)_and_(max-height:600px)]:space-y-2
+              grid gap-y-7
+              [@media(max-height:680px)]:gap-y-2
+              [@media(orientation:landscape)_and_(max-height:530px)]:grid-cols-2
             "
           >
             {NAVIGATION_ITEMS.map((item) => {
-              const isArtistRoute =
-                pathname === "/artist" ||
-                pathname.startsWith("/artist/");
-
               const isCurrentRoute =
                 isNavigationItemActive(
                   pathname,
@@ -444,8 +440,8 @@ export default function MobileMenu({
                         transition-all
                         duration-500
 
-                        [@media(orientation:landscape)_and_(max-height:600px)]:py-1
-                        [@media(orientation:landscape)_and_(max-height:600px)]:text-2xl
+                        [@media(max-height:560px)]:py-1
+                        [@media(max-height:560px)]:text-2xl
                       `,
                       isHighlighted
                         ? "bg-black text-brand-gold"
@@ -459,6 +455,13 @@ export default function MobileMenu({
                 </li>
               );
             })}
+            <li className="px-4 py-2 [@media(max-height:560px)]:py-1">
+              <button type="button" disabled data-gallery-cart="menu"
+                className="flex cursor-default flex-wrap items-baseline gap-x-3 gap-y-1 text-left text-white/65">
+                <span className="font-display text-3xl font-light tracking-[0.01em] [@media(max-height:560px)]:text-2xl">{t("bag")}</span>
+                <span className="font-sans text-[10px] uppercase tracking-[0.13em]">{t("comingSoon")}</span>
+              </button>
+            </li>
           </ul>
         </nav>
 

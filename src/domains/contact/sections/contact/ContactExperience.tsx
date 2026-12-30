@@ -3,7 +3,7 @@ import { Container } from "@/shared/layout/container";
 import ContactForm from "./ContactForm";
 import ContactMotion from "./ContactMotion";
 
-export default function ContactExperience() {
+export default function ContactExperience({artworkTitle}: {artworkTitle?: string}) {
     const t = useTranslations("Contact");
 
     return (
@@ -73,7 +73,7 @@ export default function ContactExperience() {
                     </header>
 
                     <div className="contact-form-motion lg:col-span-6 lg:col-start-7">
-                        <ContactForm />
+                        <ContactForm artworkTitle={artworkTitle} />
                     </div>
                 </div>
             </Container>

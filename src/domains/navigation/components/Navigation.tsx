@@ -4,6 +4,7 @@ import Link from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { GalleryCartIcon } from "@/shared/ui/artwork/GalleryOffer";
 import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 
 import { useNavigationScroll } from "../hooks";
@@ -42,16 +43,19 @@ function SiteNavigation({ pathname }: { pathname: string }) {
     <>
       <header
         className={[
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+          "fixed inset-x-0 top-0 z-50 motion-safe:transition-all motion-safe:duration-500",
           headerState,
         ].join(" ")}
       >
-        <Container className="flex h-[64px] items-center justify-between">
+        <Container className={[
+          "flex items-center justify-between py-1 motion-safe:transition-[min-height] motion-safe:duration-300",
+          isScrolled ? "min-h-[52px]" : "min-h-[64px]",
+        ].join(" ")}>
           {/* Brand */}
           <Link
             href="/"
             className={[
-              "text-base font-light uppercase tracking-[0.30em] transition-opacity duration-300 hover:opacity-80",
+              "whitespace-nowrap text-base font-light uppercase max-[370px]:text-xs tracking-[0.30em] transition-opacity duration-300 hover:opacity-80",
               isScrolled
                 ? "text-brand-gold/100"
                 : "text-white",
@@ -66,7 +70,7 @@ function SiteNavigation({ pathname }: { pathname: string }) {
 
           {/* Desktop / Tablet Navigation */}
           <nav className="hidden lg:block" aria-label={t("main")}>
-            <ul className="flex items-center gap-12">
+            <ul className="flex items-center gap-6 xl:gap-12">
               {NAVIGATION_ITEMS.map((item) => {
                 const isActive =
                   isNavigationItemActive(
@@ -112,15 +116,20 @@ function SiteNavigation({ pathname }: { pathname: string }) {
             </ul>
           </nav>
 
-          {/* Desktop / Tablet Language */}
-          <LanguageSwitcher
-            className={[
-              "hidden text-sm uppercase tracking-[0.12em] transition-colors duration-300 lg:block",
-              isScrolled
-                ? "text-[#2F2E2C]/75 hover:text-brand-gold"
-                : "text-white/65 hover:text-white",
-            ].join(" ")}
-          />
+          <div className={[
+            "ml-auto flex items-center gap-2 lg:ml-0 lg:gap-4",
+            isScrolled ? "text-[#2F2E2C]" : "text-white/80",
+          ].join(" ")}>
+            <GalleryCartIcon />
+            <LanguageSwitcher
+              className={[
+                "hidden max-[390px]:hidden! text-sm uppercase tracking-[0.12em] transition-colors duration-300 lg:block",
+                isScrolled
+                  ? "text-[#2F2E2C]/75 hover:text-brand-gold"
+                  : "text-white/65 hover:text-white",
+              ].join(" ")}
+            />
+          </div>
 
           {/* Mobile Menu Trigger */}
           <button

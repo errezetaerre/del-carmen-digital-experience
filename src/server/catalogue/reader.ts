@@ -1,5 +1,6 @@
 import "server-only";
 import { extractArtworkEditorial, extractSeriesEditorial, type CatalogueArtwork, type CatalogueSeries } from "@/i18n/catalogueEditorial";
+import { galleryPrice } from "@/domains/artworks/presentation/galleryPrice";
 import type { Artwork } from "@/domains/artworks/model/artwork";
 import type { ArtworkRecognition } from "@/domains/artworks/model/artworkRecognition";
 import type { ArtworkSeries } from "@/domains/artworks/series/types";
@@ -26,6 +27,10 @@ export interface CatalogueRepository {
 // Version only these public WebPs on the detached view. The raw catalogue
 // and its file/PostgreSQL parity check must keep their canonical paths.
 function displayArtwork(work: Artwork): Artwork {
+    const price = galleryPrice(work);
+    if (price) work.price = price;
+    else delete work.price;
+
     if (work.id !== "epifania_nupcial") return work;
     const { primary, heroLandscape, heroPortrait } = work.images;
     if (primary.src === "/artworks/epifania_nupcial.webp") {

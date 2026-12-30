@@ -1,5 +1,7 @@
 "use client";
 
+import type { BookCommerceSlot } from "./bookCommerce";
+import { GalleryOffer } from "@/shared/ui/artwork/GalleryOffer";
 import ArtworkBookDock from "../archive-book/ArtworkBookDock";
 import { useLocale, useTranslations } from "next-intl";
 import { localizeHref } from "@/i18n/config";
@@ -70,6 +72,7 @@ export default function ArtworkGlassArtbook({
     }, [pathname, artworks, hostedArtworkId]);
     const selectedArtwork = routedArtwork ?? artworks.find((item) => item.id === initialArtworkId) ?? artworks[0] ?? null;
     const [highlightArtworks, setHighlightArtworks] = useState<[Artwork | null, Artwork | null]>([null, null]);
+    const [commerce, setCommerce] = useState<BookCommerceSlot[]>([]);
     const [loadState, setLoadState] = useState<GlassArtbookLoadState>({ status: "loading", artworkId: initialArtworkId, kind: "entrance" });
     const standardHref = selectedArtwork
         ? artworkExperienceHref(selectedArtwork.slug, navigationQuery, "standard")
@@ -151,6 +154,7 @@ export default function ArtworkGlassArtbook({
             getPresentation: (artwork) => getArtworkPresentation(artwork, locale),
             renderPreview: (artwork) => artworkPreviewMarkup(artwork, locale),
             renderInformation: embedded ? (artwork, id) => latestHost.current!.renderInformation(artwork, id) : undefined,
+            onCommerceSlots: embedded ? undefined : setCommerce,
             onHighlightArtwork: (slot, artwork) => setHighlightArtworks((previous) => {
                 const next: [Artwork | null, Artwork | null] = [...previous];
                 next[slot] = artwork;
@@ -164,7 +168,7 @@ export default function ArtworkGlassArtbook({
         setHighlightsHosts(Array.from(host.querySelectorAll<HTMLElement>("[data-glass-artwork-highlights]")));
         setPositionHost(embedded ? host.querySelector<HTMLElement>(".control-center") : null);
         const unbindReading = embedded ? bindArtworkReadingPanels(host) : () => {};
-        return () => { unbindReading(); controller.dispose(); controllerRef.current = null; setActionsHost(null); setHighlightsHosts([]); setPositionHost(null); setHighlightArtworks([null, null]); };
+        return () => { unbindReading(); controller.dispose(); controllerRef.current = null; setCommerce([]); setActionsHost(null); setHighlightsHosts([]); setPositionHost(null); setHighlightArtworks([null, null]); };
     }, [dataKey, instanceId, portalHost, bookEligible, locale, embedded]);
 
     useLayoutEffect(() => {
@@ -224,6 +228,9 @@ export default function ArtworkGlassArtbook({
                 <ArtworkDetailViewer artwork={selectedArtwork} triggerOnly gestureRoot={hostRef} portalTarget={experienceHost} />,
                 actionsHost,
             )}
+            {commerce.map(({ artwork, element }) => createPortal(
+                <GalleryOffer artwork={artwork} />, element, `offer-${artwork.id}`,
+            ))}
             {positionHost && createPortal(
                 <div ref={positionRail} className={styles.positionDots} data-glass-position-dots role="group" aria-label={t("viewer")}>
                     {artworks.map(artwork => <button key={artwork.id} type="button"
