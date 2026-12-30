@@ -1,0 +1,54 @@
+/* The public preview has no drawer, cart state, link or purchase handler. */
+.galleryCart, .galleryPending {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    cursor: default;
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+}
+.galleryCart { position: relative; width: 40px; height: 44px; flex: none; }
+.galleryCart > svg:first-child { opacity: .78; }
+.galleryCart .clock { position: absolute; top: 5px; right: 0; }
+.galleryOffer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .18rem;
+    margin-top: 1rem;
+    max-width: 100%;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.galleryPriceRow { display: flex; align-items: center; gap: .36rem 1rem; flex-wrap: wrap; }
+.galleryOffer .artworkPrice { font-size: .95rem; }
+.galleryPending {
+    gap: .4rem;
+    color: #beb6aa;
+    font: 400 .75rem/1.4 var(--font-geist-sans), sans-serif;
+    white-space: nowrap;
+}
+.galleryPending svg { width: 16px; height: 16px; }
+.galleryOffer .quiet { min-height: 32px; font: 500 .8rem/1.45 var(--font-geist-sans), sans-serif; }
+.artworkPrice {
+    color: #e9ddc9;
+    font: 500 .85rem/1.4 var(--font-geist-sans), sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+    white-space: nowrap;
+}
+
+.quiet {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: #d4b78a;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    text-decoration-color: #bba47a80;
+}
+.quiet:hover, .quiet:focus-visible { color: var(--brand-gold); }

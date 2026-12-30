@@ -33,7 +33,7 @@ const INITIAL_FORM: FormData = {
     message: "",
 };
 
-export default function ContactForm() {
+export default function ContactForm({artworkTitle}: {artworkTitle?: string}) {
     const locale = useLocale();
     const t = useTranslations("Contact");
     const privacy = getFormPrivacy(locale);
@@ -58,7 +58,9 @@ export default function ContactForm() {
         },
     ] as const;
 
-    const [formData, setFormData] = useState<FormData>(INITIAL_FORM);
+    const [formData, setFormData] = useState<FormData>(() => artworkTitle ? {
+        ...INITIAL_FORM, subject: "artworks", message: t("inquiry", {title: artworkTitle}),
+    } : INITIAL_FORM);
     const [errors, setErrors] = useState<FormErrors>({});
     const [status, setStatus] = useState<FormStatus>("idle");
     const [contactField, setContactField] = useState("");

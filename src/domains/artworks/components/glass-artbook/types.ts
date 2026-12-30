@@ -1,3 +1,4 @@
+import type { BookCommerceSlot } from "./bookCommerce";
 import type gsap from "gsap";
 import type { ReactNode } from "react";
 import type { Artwork } from "@/domains/artworks";
@@ -34,6 +35,7 @@ export interface GlassArtbookOptions {
     getPresentation?: (artwork: Artwork) => ArtworkPresentation;
     renderPreview?: (artwork: Artwork) => string;
     renderInformation?: (artwork: Artwork, id: string) => string;
+    onCommerceSlots?: (slots: BookCommerceSlot[]) => void;
     onHighlightArtwork?: (slot: 0 | 1, artwork: Artwork) => void;
     onNavigate?: (artwork: Artwork) => void;
     onLoadStateChange?: (state: GlassArtbookLoadState) => void;
