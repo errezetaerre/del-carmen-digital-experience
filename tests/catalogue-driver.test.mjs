@@ -38,9 +38,38 @@ test("actual Postgres.js protocol preserves JSONB objects through catalogue impo
     const reader = createCatalogueReader(database, { ttlMs: 0 });
     const { createArtworkArchiveReader } = load("src/server/catalogue/archiveReader.ts");
     const archiveReader = createArtworkArchiveReader(database, source, { ttlMs: 0 });
-    assert.equal((await archiveReader.read()).getArtworks().length, 45);
+    const pin = load("src/server/catalogue/edicionPublica.json");
+    const published = load("src/server/catalogue/release.ts").projectEdition(source);
+    const { verifyCatalogueReadModel } = load("src/server/catalogue/verifyReadModel.ts");
+    // Exercise both publication paths against this in-memory database, never Neon.
+    if (pin.id) {
+        await database.execute("create schema dc_editorial");
+        await database.execute("create table dc_editorial.ediciones (id text primary key, document jsonb not null)");
+        await database.query("insert into dc_editorial.ediciones (id, document) values ($1, $2::jsonb)", [pin.id, pin.document]);
+    }
+    const previousEnvironment = process.env.VERCEL_ENV;
+    try {
+        for (const environment of ["preview", "production"]) {
+            process.env.VERCEL_ENV = environment;
+            const actual = await archiveReader.read();
+            assert.equal(verifyCatalogueReadModel(actual, published).artworks, 45);
+            for (const entry of pin.document?.records ?? []) {
+                assert.deepEqual(actual.getArtworkById(entry.id), entry.work);
+                const spanish = actual.getArtworkById(entry.id, "es");
+                assert.equal(spanish.quote, entry.es.quote);
+                assert.equal(spanish.description, entry.es.description);
+            }
+            for (const [id, state] of Object.entries(pin.document?.availability ?? {})) {
+                assert.equal(actual.getArtworkById(id).availability, state);
+            }
+        }
+    } finally {
+        if (previousEnvironment === undefined) delete process.env.VERCEL_ENV;
+        else process.env.VERCEL_ENV = previousEnvironment;
+    }
+    // Keep all original checks on the unmodified SQL catalogue as well.
     const { createArtworkDetailCatalogue } = load("src/server/catalogue/detailCatalogue.ts");
-    const persisted = await archiveReader.read();
+    const persisted = await reader.read();
     assert.equal(load("src/server/catalogue/verifyReadModel.ts").verifyCatalogueReadModel(persisted, source).artworks, 45);
     const detail = createArtworkDetailCatalogue(persisted.getArtworks().reverse(), persisted.getSeries());
     assert.deepEqual([...detail.artworks].sort((a, b) => a.id.localeCompare(b.id)), [...source.artworks].sort((a, b) => a.id.localeCompare(b.id)));

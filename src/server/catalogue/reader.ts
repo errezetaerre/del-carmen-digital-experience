@@ -93,7 +93,12 @@ export function createCatalogueRepository(source: CatalogueSnapshot): CatalogueR
     });
 }
 
-export function createCatalogueReader(database: CatalogueDatabase, options: { ttlMs?: number; now?: () => number; validate?: (snapshot: CatalogueSnapshot) => void } = {}) {
+export function createCatalogueReader(database: CatalogueDatabase, options: {
+    ttlMs?: number;
+    now?: () => number;
+    validate?: (snapshot: CatalogueSnapshot) => void;
+    loadSnapshot?: () => Promise<CatalogueSnapshot>;
+} = {}) {
     const ttlMs = options.ttlMs ?? 30_000;
     requireCatalogue(Number.isFinite(ttlMs) && ttlMs >= 0 && ttlMs <= 60_000, "invalid_catalogue_cache_ttl");
     const now = options.now ?? Date.now;
@@ -110,7 +115,7 @@ export function createCatalogueReader(database: CatalogueDatabase, options: { tt
                 try {
                     // One consistent read-only transaction per cache refresh,
                     // never a query per record, language or book gesture.
-                    const snapshot = await readCatalogueSnapshot(database);
+                    const snapshot = await (options.loadSnapshot?.() ?? readCatalogueSnapshot(database));
                     options.validate?.(snapshot);
                     const repository = createCatalogueRepository(snapshot);
                     cached = repository;

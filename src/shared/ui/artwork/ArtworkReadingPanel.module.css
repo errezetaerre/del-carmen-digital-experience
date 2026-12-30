@@ -9,7 +9,7 @@
 .information { min-width: 0; }
 .information > .panel { top: 0; }
 .normal { min-width: 0; }
-.preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-height: 84px; }
+.preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-height: 84px; white-space: pre-line; }
 .toggle { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgb(255 255 255 / .65); }
 .toggle:hover { color: #c99a5b; }
 .information[data-reader-expanded] { position: absolute; inset: 0; z-index: 8; margin: 0 !important; }

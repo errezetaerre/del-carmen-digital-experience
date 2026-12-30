@@ -1,0 +1,235 @@
+{
+  "id": "e3f4dbdeb940be6ab8e0b8573a9dec9f29557ccec35b38d257f00042071afd29",
+  "document": {
+    "base": "d3c2caa6e08169c2bf47d0deebd8c834cf65f964bd8392d10486b561769e8a1d",
+    "links": [],
+    "format": "dc.catalogue.1",
+    "parent": "",
+    "records": [
+      {
+        "es": {
+          "quote": "Hay secretos que las palabras jamás podrán revelar y que solo pueden transmitirse de corazón a corazón.",
+          "images": {
+            "primary": "El Baúl de los Tesoros, de Rolando Del Carmen"
+          },
+          "locale": "es",
+          "artworkId": "el_baul_de_los_tesoros",
+          "description": "Imaginemos un mundo en el que, para alcanzar la plenitud de nuestra existencia, bastara con descubrir tres grandes tesoros. Tres secretos cuya naturaleza, una vez revelada, habría de permanecer en la intimidad del corazón. En ellos reside la posibilidad de recuperar nuestra esencia original y trascender los límites de nuestra existencia terrenal.\n\nEn el corazón de la composición, un antiguo baúl permanece entreabierto. Sobre él convergen las fuerzas del cielo, la presencia de los seres santos y la sabiduría de los maestros y antecesores. Todo parece dispuesto para su apertura. Sin embargo, aún falta una fuerza, aquella que únicamente puede nacer de nuestro interior: la fuerza propia.\n\nLa vela permanece apagada, a la espera de una iluminación que aún no ha acontecido. Su llama despertará cuando el baúl se abra por completo y los tres tesoros sean finalmente descubiertos.\n\nLos libros apilados custodian la sabiduría acumulada a través del tiempo. El manto rojo se despliega como el camino del cultivo interior, aquel que conduce al encuentro con el maestro indicado, depositario de una enseñanza sagrada cuya esencia solo puede transmitirse de corazón a corazón.\n\nLos libros preservan la sabiduría que puede escribirse. El maestro transmite aquella que solo el corazón puede recibir.\n\nEs a través de esta transmisión silenciosa que la sabiduría ancestral permanece viva, atraviesa generaciones y se perpetúa en el mundo y en las tres dimensiones de la existencia.\n\nLa presencia de Buda evoca la guía espiritual que acompaña al ser humano en su recorrido hacia el despertar.\n\nLa esfera de cristal, en su aparente perfección y delicadeza, encierra la fragilidad del mundo que habitamos, recordándonos cuán vulnerable es todo aquello que creemos permanente.\n\nA través de esta composición, el artista construye un autorretrato espiritual. Cada objeto contiene un fragmento de su búsqueda, de sus aspiraciones y de aquello que encuentra en la pintura una forma de expresión que las palabras apenas alcanzan a revelar.\n\nEl baúl permanece entreabierto, aguardando un gesto que ninguna fuerza celestial puede realizar en nuestro lugar.\n\nQuizás la distancia que nos separa de la eternidad sea apenas la que existe entre nuestra voluntad y el instante en que decidimos abrirlo."
+        },
+        "id": "el_baul_de_los_tesoros",
+        "kind": "work",
+        "work": {
+          "id": "el_baul_de_los_tesoros",
+          "date": "2022",
+          "slug": "el-baul-de-los-tesoros",
+          "price": {
+            "amount": 6000,
+            "currency": "USD"
+          },
+          "quote": "There are secrets that words can never reveal, secrets that can only be passed from heart to heart.",
+          "title": "El Baúl de los Tesoros",
+          "images": {
+            "primary": {
+              "alt": "El Baúl de los Tesoros by Rolando Del Carmen",
+              "src": "/artworks/el_baul_de_los_tesoros.webp",
+              "width": 1090,
+              "height": 1489
+            }
+          },
+          "medium": "oil",
+          "context": "independent",
+          "support": "canvas",
+          "seriesId": "the_inner_treasury",
+          "authorship": "original",
+          "categories": [
+            "still-life",
+            "spiritual",
+            "academic",
+            "symbolic",
+            "figurative"
+          ],
+          "dimensions": {
+            "unit": "cm",
+            "width": 90,
+            "height": 60
+          },
+          "description": "Imagine a world in which the discovery of three great treasures was all we needed to attain the fullness of our existence. Three secrets whose nature, once revealed, would remain within the sanctuary of the heart. Within them lies the possibility of reclaiming our original essence and transcending the boundaries of our earthly existence.\n\nAt the heart of the composition, an ancient chest stands partially open. The forces of heaven, the presence of holy beings, and the wisdom of masters and ancestors converge upon it. Everything seems in place for its opening. Yet one force is still missing, one that can arise only from within us — our own inner strength.\n\nThe candle remains unlit, awaiting an enlightenment that has yet to unfold. Its flame will awaken when the chest is fully opened and the three treasures are finally discovered.\n\nThe stacked books safeguard the wisdom accumulated throughout the ages. The red mantle unfolds as the path of inner cultivation, one that leads to an encounter with the rightful master, entrusted with a sacred teaching whose essence can only be transmitted from heart to heart.\n\nBooks preserve the wisdom that can be written. The master imparts that which only the heart can receive.\n\nIt is through this silent transmission that ancestral wisdom remains alive, transcending generations and enduring throughout the world and across the three dimensions of existence.\n\nThe presence of Buddha evokes the spiritual guidance that accompanies humanity on its journey toward awakening.\n\nThe crystal sphere, in its apparent perfection and delicacy, embodies the fragility of the world we inhabit, reminding us of how vulnerable everything we believe to be permanent truly is.\n\nThrough this composition, the artist creates a spiritual self-portrait. Each object holds a fragment of his quest, his aspirations, and that which finds expression in painting yet can scarcely be revealed through words.\n\nThe chest remains partially open, awaiting a gesture that no celestial force can perform on our behalf.\n\nPerhaps the distance that separates us from eternity is merely the space between our will and the moment we choose to open it.",
+          "availability": "available",
+          "creationStatus": "completed"
+        },
+        "version": 1
+      },
+      {
+        "es": {
+          "quote": "Mientras intentamos descifrar su silencio, su mirada comienza a descifrar nuestra alma.",
+          "images": {
+            "primary": "El Misionero, de Rolando Del Carmen"
+          },
+          "locale": "es",
+          "artworkId": "el_misionero",
+          "description": "Un niño nos contempla desde el silencio. Sus manos permanecen ocultas, dejando a nuestra imaginación el gesto que la pintura guarda en secreto. ¿Descansa? ¿Eleva una oración a Dios? ¿Es acaso un huérfano que aguarda la llegada de alguien? Cada mirada que se posa sobre él comienza a escribir una historia distinta.\n\nA su lado, la ventana se abre como una promesa de libertad, un umbral entre el mundo que habita y aquel que aún le queda por descubrir.\n\nHay algo en la profundidad de sus ojos que nos invita a permanecer. Su mirada, penetrante y serena, irradia una dulzura que desarma nuestras certezas. En ella habitan la ternura, la calidez y la quietud de quien ha encontrado la armonía en su interior.\n\nEl niño no está solo. Tampoco está triste.\n\nQuizás somos nosotros quienes, al contemplarlo, proyectamos sobre él nuestras propias ausencias, nuestros temores y las heridas que aún esperan ser abrazadas. Y mientras creemos descubrir su vulnerabilidad, su mirada comienza a revelarnos la nuestra.\n\nEn su figura, el artista encuentra una alegoría de su propio ser interior. Un alma que conoce la oscuridad, que guarda las huellas de su pasado y que, aun así, conserva la capacidad de ofrecer luz, de inspirar y de acompañar a otros en su camino.\n\nPoco a poco, la distancia entre quien observa y quien es observado comienza a desvanecerse. El niño se convierte en un espejo de aquello que habita en lo más profundo de nosotros mismos.\n\nY es entonces cuando acontece la epifanía. Descubrimos que el misionero habita en cada uno de nosotros y que nuestra misión, quizás, sea aprender a transformar nuestras propias sombras en luz para los demás, sembrando ternura, compasión y esperanza allí donde la vida nos permita hacerlo."
+        },
+        "id": "el_misionero",
+        "kind": "work",
+        "work": {
+          "id": "el_misionero",
+          "date": "2024",
+          "slug": "el-misionero",
+          "price": {
+            "amount": 6000,
+            "currency": "USD"
+          },
+          "quote": "As we seek to decipher his silence, his gaze begins to decipher our soul.",
+          "title": "El Misionero",
+          "images": {
+            "primary": {
+              "alt": "El Misionero by Rolando Del Carmen",
+              "src": "/artworks/el_misionero.webp",
+              "width": 832,
+              "height": 1279
+            }
+          },
+          "medium": "oil",
+          "context": "independent",
+          "support": "canvas",
+          "authorship": "original",
+          "categories": [
+            "portrait",
+            "study",
+            "spiritual",
+            "figurative",
+            "symbolic"
+          ],
+          "dimensions": {
+            "unit": "cm",
+            "width": 60,
+            "height": 70
+          },
+          "description": "A child gazes at us in silence. His hands remain hidden, leaving to our imagination the gesture the painting keeps secret. Is he resting? Is he offering a prayer to God? Could he be an orphan awaiting someone's arrival? Every gaze that falls upon him begins to write a different story.\n\nBeside him, the window opens like a promise of freedom, a threshold between the world he inhabits and the one he has yet to discover.\n\nThere is something in the depth of his eyes that invites us to linger. His gaze, piercing yet serene, radiates a gentleness that disarms our certainties. Within it dwell the tenderness, warmth, and stillness of one who has found harmony within himself.\n\nThe child is not alone. Nor is he sad.\n\nPerhaps, as we contemplate him, we project onto him our own sense of absence, our fears, and the wounds that still long to be embraced. And as we believe we are discovering his vulnerability, his gaze begins to reveal our own.\n\nIn the figure of the child, the artist finds an allegory of his own inner self. A soul that has known darkness, that bears the traces of its past and yet retains the capacity to offer light, to inspire, and to accompany others on their journey.\n\nLittle by little, the distance between the observer and the observed begins to dissolve. The child becomes a mirror of what dwells in the deepest recesses of our being.\n\nAnd it is then that the epiphany unfolds. We discover that the missionary dwells within each of us and that perhaps our mission is to learn to transform our own shadows into light for others, sowing tenderness, compassion, and hope wherever life allows us to do so.",
+          "availability": "available",
+          "creationStatus": "completed"
+        },
+        "version": 1
+      },
+      {
+        "es": {
+          "quote": "Ella no lleva velo, sino silencio. Un instante suspendido entre la memoria, la devoción y la eternidad.",
+          "images": {
+            "primary": "Epifanía Nupcial, óleo sobre lienzo de Rolando Del Carmen",
+            "heroPortrait": "Epifanía Nupcial, composición vertical para la portada de Del Carmen",
+            "heroLandscape": "Epifanía Nupcial, composición horizontal para la portada de Del Carmen"
+          },
+          "locale": "es",
+          "artworkId": "epifania_nupcial",
+          "description": "Ella no lleva velo, sino silencio. Sobre su cabeza descansa la corona de un recuerdo, el perfume aún intacto de las orquídeas que un día acompañaron sus nupcias. Hoy, vestida de luto, vela el cuerpo del amado que le prometió una lluvia de pétalos cuando llegara la hora de partir.\n\nLas flores son testigos de aquel juramento. Suspendidos en el aire, los pétalos descienden lentamente, como si cada uno guardara la delicadeza de una caricia, la memoria de un amor que aún reconoce su piel.\n\nÉl le había prometido que, al abandonar este mundo, haría llover pétalos sobre ella para acariciarla una última vez.\n\nY allí permanece, inmóvil y doliente, coronada por la memoria y envuelta en el perfume de una promesa cumplida.\n\nEn ese instante acontece la epifanía de un amor que trasciende la ausencia, donde la fragancia de aquellas nupcias permanece viva y florece en el umbral de la eternidad."
+        },
+        "id": "epifania_nupcial",
+        "kind": "work",
+        "work": {
+          "id": "epifania_nupcial",
+          "date": "2022",
+          "slug": "epifania-nupcial",
+          "price": {
+            "amount": 6000,
+            "currency": "USD"
+          },
+          "quote": "She wears no veil, only silence. A moment suspended between memory, devotion, and eternity.",
+          "title": "Epifanía Nupcial",
+          "images": {
+            "primary": {
+              "alt": "Epifanía Nupcial by Rolando Del Carmen",
+              "src": "/artworks/epifania_nupcial.webp",
+              "width": 1376,
+              "height": 768
+            },
+            "heroPortrait": {
+              "alt": "Epifanía Nupcial, portrait composition for the Del Carmen Hero",
+              "src": "/images/hero/epifania_nupcial_hero_portrait.webp"
+            },
+            "heroLandscape": {
+              "alt": "Epifanía Nupcial, landscape composition for the Del Carmen Hero",
+              "src": "/images/hero/epifania_nupcial_hero_landscape.webp"
+            }
+          },
+          "medium": "oil",
+          "context": "independent",
+          "support": "canvas",
+          "seriesId": "epifanias",
+          "authorship": "original",
+          "categories": [
+            "portrait",
+            "spiritual",
+            "symbolic"
+          ],
+          "dimensions": {
+            "unit": "cm",
+            "width": 113,
+            "height": 95
+          },
+          "description": "She wears no veil, only silence. Upon her head rests the crown of a memory, the lingering fragrance of the orchids that once graced her wedding day. Today, dressed in mourning, she keeps vigil over the body of her beloved, who promised her a shower of petals when the time came for him to depart.\n\nThe flowers bear witness to that vow. Suspended in the air, the petals slowly descend, as though each held the tenderness of a caress, the memory of a love that still recognizes her skin.\n\nHe had promised her that, upon leaving this world, he would make petals rain down upon her, caressing her one last time.\n\nAnd there she remains, motionless and grieving, crowned with memory and enveloped in the fragrance of a promise fulfilled.\n\nIn that moment unfolds the epiphany of a love that transcends absence, where the fragrance of those sacred vows lives on and blossoms at the threshold of eternity.",
+          "availability": "available",
+          "creationStatus": "completed"
+        },
+        "version": 1
+      },
+      {
+        "es": {
+          "quote": "Una reflexión sobre el camino de la vida, la esperanza, la serenidad y la luz que dejamos a nuestro paso.",
+          "images": {
+            "primary": "Sendero del Sol, de Rolando Del Carmen"
+          },
+          "locale": "es",
+          "artworkId": "sendero_del_sol",
+          "description": "El sendero se despliega ante nosotros como una alegoría del camino de la vida y del destino de cada ser humano. Un camino siempre positivo y esperanzador, lleno de oportunidades y aprendizajes que contribuyen a nuestro crecimiento personal. Un recorrido que resuena en\nla búsqueda de nuestra existencia.\n\nEste paisaje nos recuerda que debemos estar calmados y serenos ante tanta dificultad y caos en el mundo. Nos invita a detenernos y a contemplar la belleza que permanece en los pequeños instantes de la vida.\n\nLa luz de la mañana es hermosa y nos recuerda que siempre existe la posibilidad de un nuevo comienzo. Y cuando el sol se retira, la luz de la noche la da la luna para acompañarnos en la oscuridad. Incluso la noche tiene su propia manera de iluminar nuestro camino.\n\nTodo comienza aquí, en la tierra. Sin embargo, basta con levantar la mirada para recordar que hay cielo.\n\nUna suave corriente atraviesa el sendero. Es el viento que te acaricia y te susurra al oído una verdad que a menudo olvidamos mientras transitamos por este mundo:\n\n«De aquí solo nos llevaremos aquello que hayamos sembrado con sinceridad en la vida de los demás. Los bienes materiales permanecerán atrás, mientras que cada gesto de bondad, cada acto de amor y cada semilla de esperanza continuarán formando parte de nuestra esencia».\n\nY al final del sendero, descubriremos que la verdadera riqueza de nuestra existencia la llevaremos no en nuestras manos, sino en nuestro corazón."
+        },
+        "id": "sendero_del_sol",
+        "kind": "work",
+        "work": {
+          "id": "sendero_del_sol",
+          "date": "2023",
+          "slug": "sendero-del-sol",
+          "price": {
+            "amount": 6000,
+            "currency": "USD"
+          },
+          "quote": "A reflection on life's path, hope, serenity and the light we leave behind.",
+          "title": "Sendero del Sol",
+          "images": {
+            "primary": {
+              "alt": "Sendero del Sol by Rolando Del Carmen",
+              "src": "/artworks/sendero_del_sol.webp",
+              "width": 2096,
+              "height": 2792
+            }
+          },
+          "medium": "oil",
+          "context": "independent",
+          "support": "canvas",
+          "seriesId": "epifanias",
+          "authorship": "original",
+          "categories": [
+            "landscape",
+            "spiritual",
+            "symbolic",
+            "figurative",
+            "academic",
+            "portrait"
+          ],
+          "dimensions": {
+            "unit": "cm",
+            "width": 100,
+            "height": 130
+          },
+          "description": "The path unfolds before us as an allegory of life’s journey and the destiny of each of us. Ever hopeful and filled with promise, it offers us opportunities to learn and grow. It is a journey that echoes our search for meaning in our existence.\n\nThis landscape reminds us to remain calm and serene in the face of so much hardship and chaos in the world. It invites us to pause and contemplate the beauty that endures in life’s\nsmall moments.\n\nThe morning light is beautiful and reminds us that a new beginning is always possible. And when the sun slips away, it is the moon that lights the night, keeping us company in the darkness. Even the night has its own way of lighting our path.\n\nEverything begins here on earth. Yet all we need do is lift our eyes to remember that there is a heaven above. \n\nA gentle breeze drifts across the path. It is the wind that caresses you and whispers in your ear a truth we often forget as we make our way through this world:\n\n“All we take with us when we leave this world is what we have sown with\nsincerity in the lives of others. Our possessions will remain behind, while every gesture of kindness, every act of love and every seed of hope will remain a part of who we are.”\n\nAnd at the end of the path, we will discover that we carry the true wealth of our lives not in our hands, but in our hearts.",
+          "availability": "available",
+          "creationStatus": "completed"
+        },
+        "version": 2
+      }
+    ],
+    "availability": {
+      "la_plancha": "reserved",
+      "torso_de_bevedere": "sold"
+    }
+  }
+}

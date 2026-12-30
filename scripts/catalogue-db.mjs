@@ -38,7 +38,9 @@ try {
             const { createArtworkArchiveReader } = load("src/server/catalogue/archiveReader.ts");
             const { verifyCatalogueReadModel } = load("src/server/catalogue/verifyReadModel.ts");
             const repository = await createArtworkArchiveReader(client, source, { ttlMs: 0 }).read();
-            const result = verifyCatalogueReadModel(repository, source);
+            // The archive reader already compared the raw rows to the unedited source.
+            const { projectEdition } = load("src/server/catalogue/release.ts");
+            const result = verifyCatalogueReadModel(repository, projectEdition(source));
             console.log(`Catalogue read repository: OK (${result.artworks} artworks, ${result.publishedSeries} published series, EN/ES)`);
             console.log("Catalogue consumers: OK (editorial, badges, curation, navigation, filters, sitemap)");
         } else {

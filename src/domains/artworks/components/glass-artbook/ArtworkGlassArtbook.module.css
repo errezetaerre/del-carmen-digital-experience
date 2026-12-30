@@ -72,6 +72,7 @@
 .root :global(.info > :first-child) { margin-top: auto; }
 .root :global(.info > :last-child) { margin-bottom: auto; }
 .root :global(.info h2) { margin-top: clamp(.75rem, 2vh, 1.25rem); }
+.root :global(.info .ga-quote), .root :global(.info .ga-description) { white-space: pre-line; }
 .root :global(.info .ga-quote) { margin-top: clamp(1rem, 2.5vh, 1.5rem); }
 .root :global(.info .ga-metadata) { margin-top: 0; }
 .root :global(.info .ga-description) { margin-top: clamp(1.25rem, 3vh, 2.5rem); }
