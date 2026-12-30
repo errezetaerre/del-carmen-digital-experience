@@ -9,7 +9,9 @@ import { loadCatalogueSource } from "../scripts/lib/catalogueSource.mjs";
 
 const require = createRequire(import.meta.url);
 const base = serverModules(), source = loadCatalogueSource();
-const editorialRepository = serverModules()("src/server/catalogue/reader.ts").createCatalogueRepository(source);
+const editorial = serverModules();
+const published = editorial("src/server/catalogue/release.ts").projectEdition(source);
+const editorialRepository = editorial("src/server/catalogue/reader.ts").createCatalogueRepository(published);
 const editorialArtworks = editorialRepository.getArtworkViews(["en", "es"]);
 const editorialSeries = editorialRepository.getSeriesViews(["en", "es"]);
 const artworkServices = { ...base("src/domains/artworks/services/index.ts"), ...base("src/domains/artworks/series/services.ts") };

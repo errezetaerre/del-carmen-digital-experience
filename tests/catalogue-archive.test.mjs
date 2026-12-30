@@ -11,7 +11,9 @@ import { catalogueConnectionConfig, catalogueProductionReaderConfig, catalogueRe
 
 const require = createRequire(import.meta.url);
 const source = loadCatalogueSource();
-const editorialRepository = serverModules()("src/server/catalogue/reader.ts").createCatalogueRepository(source);
+const editorial = serverModules();
+const published = editorial("src/server/catalogue/release.ts").projectEdition(source);
+const editorialRepository = editorial("src/server/catalogue/reader.ts").createCatalogueRepository(published);
 const editorialArtworks = editorialRepository.getArtworkViews(["en", "es"]);
 
 async function withSourceEnvironment(values, run) {
