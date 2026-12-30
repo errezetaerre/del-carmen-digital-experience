@@ -155,3 +155,92 @@ test("detail, Series/Collections and Home book projections retain supplied edito
         assert.deepEqual(book.chapters, expected.chapters); assert.deepEqual(book.journal, expected.journal);
     }
 });
+
+// Synthetic text only. Never store a Studio selection or require Neon in CI.
+const { editionId, projectEdition } = load("src/server/catalogue/release.ts");
+function editionFixture() {
+    const copy = structuredClone(source);
+    const availability = { la_plancha: "reserved", torso_de_bevedere: "sold" };
+    for (const [id, state] of Object.entries(availability)) {
+        copy.artworks.find(w => w.id === id).availability = state;
+    }
+    const base = load("src/server/catalogue/operations.ts").catalogueFingerprint(copy);
+    const id = "sendero_del_sol";
+    const work = copy.artworks.find(w => w.id === id);
+    const es = copy.artworkTranslations.find(t => t.artworkId === id && t.locale === "es");
+    Object.assign(work, { quote: "Test quote", description: "First line\n\nSecond line" });
+    Object.assign(es, { quote: "Cita de prueba", description: "Primera línea\n\nSegunda línea" });
+    const document = { format: "dc.catalogue.1", base, parent: "", availability, links: [],
+        records: [{ kind: "work", id, version: 1, work, es }] };
+    return { id: editionId(document), document };
+}
+
+test("an empty edition keeps the original source, including both original statuses", async t => {
+    const empty = { id: "" };
+    const loader = serverModules(new Map([["./edicionPublica.json", empty]]));
+    const { readEdition } = loader("src/server/catalogue/release.ts");
+    const old = process.env.VERCEL_ENV;
+    t.after(() => { if (old === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = old; });
+    process.env.VERCEL_ENV = "production";
+    assert.equal(await readEdition({ query: () => assert.fail("empty edition queried Neon") }, source), source);
+    assert.deepEqual(loader("src/server/catalogue/fileReader.ts").readFileCatalogue().getArtworks(), source.artworks);
+    assert.throws(() => projectEdition(source, { ...empty, document: {} }), /invalid_editorial_version/);
+});
+
+test("a pinned text edition localizes detached views and keeps canonical images and prices", () => {
+    const version = editionFixture(), before = structuredClone(source);
+    const loader = serverModules(new Map([["./edicionPublica.json", version]]));
+    const repo = loader("src/server/catalogue/fileReader.ts").readFileCatalogue();
+    const view = repo.getArtworkViews(locales).find(w => w.id === "sendero_del_sol");
+    const original = source.artworks.find(w => w.id === view.id);
+    for (const locale of locales) {
+        const expected = version.document.records[0][locale === "es" ? "es" : "work"];
+        const actual = localizeArtwork(view, locale);
+        assert.equal(actual.quote, expected.quote);
+        assert.equal(actual.description, expected.description);
+        assert.deepEqual(actual.price, original.price);
+        assert.equal(actual.images.primary.src, original.images.primary.src);
+    }
+    assert.equal(repo.getArtworkById("la_plancha").availability, "reserved");
+    assert.equal(repo.getArtworkById("torso_de_bevedere").availability, "sold");
+    assert.deepEqual(projectEdition(source, version).series, source.series);
+    assert.deepEqual(source, before);
+});
+
+test("a text edition rejects payload drift, duplicate rows, media, price and membership changes", () => {
+    const original = editionFixture();
+    assert.throws(() => projectEdition(source, { ...original, id: "a".repeat(64) }), /invalid_editorial_version/);
+    for (const mutate of [
+        d => { d.base = "0".repeat(64); },
+        d => { d.records.push(d.records[0]); },
+        d => { d.records[0].work.images.primary.src = "/private.webp"; },
+        d => { d.records[0].work.price = null; },
+        d => { d.records[0].es.artworkId = "other"; },
+        d => { d.links = [["sendero_del_sol", "other"]]; },
+        d => { d.availability.la_plancha = "sold"; },
+    ]) {
+        const document = structuredClone(original.document);
+        mutate(document);
+        assert.throws(() => projectEdition(source, { document, id: editionId(document) }), /invalid_editorial_version/);
+    }
+});
+
+test("production reads only the pinned edition and rejects a missing or altered row", async t => {
+    const version = editionFixture();
+    const loader = serverModules(new Map([["./edicionPublica.json", version]]));
+    const { readEdition } = loader("src/server/catalogue/release.ts");
+    const old = process.env.VERCEL_ENV;
+    t.after(() => { if (old === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = old; });
+    process.env.VERCEL_ENV = "production";
+    const snapshot = await readEdition({ query: async (sql, args) => {
+        assert.equal(sql, "select document from dc_editorial.ediciones where id = $1");
+        assert.deepEqual(args, [version.id]);
+        return [{ document: structuredClone(version.document) }];
+    } }, source);
+    assert.deepEqual(snapshot, projectEdition(source, version));
+    for (const rows of [[], [{ document: { ...version.document, records: [] } }]]) {
+        await assert.rejects(readEdition({ query: async () => rows }, source), /invalid_editorial_version/);
+    }
+    process.env.VERCEL_ENV = "preview";
+    assert.deepEqual(await readEdition({ query: () => assert.fail("Preview read production") }, source), snapshot);
+});

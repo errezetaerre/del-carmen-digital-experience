@@ -1,5 +1,6 @@
 /* Transparent wrappers keep the existing Standard composition elsewhere. */
 .heading, .reading { display: contents; }
+.reading > p > span[lang] { white-space: pre-line; }
 .spread { position: relative; }
 
 /* Applied only while a scene gesture owns the pointer; reading stays selectable. */
